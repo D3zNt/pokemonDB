@@ -23,6 +23,7 @@ export interface IPokemon extends Document {
 const PokemonSchema = new Schema<IPokemon>({
   id: { type: Number, required: true, unique: true },
   slug: { type: String, required: true, unique: true },
+  
   name: { type: String, required: true },
   description: { type: String, required: true }, 
   category: { type: String, required: true },    

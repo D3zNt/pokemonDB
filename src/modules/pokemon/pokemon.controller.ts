@@ -1,18 +1,29 @@
 import { PokemonService } from "./pokemon.service";
 
 export class PokemonController {
-    private pokemonService: PokemonService;
 
-    constructor(pokemonService: PokemonService) {
-        this.pokemonService = pokemonService;
-    }
+    
 
-
-    static async getPokemonBySlug(request: Request) {
+    static async GetPokemon({ slugParam }: { slugParam: string }) {
         try {
-            const pokemon = await PokemonService.findPokemonBySlug(request);
+            const pokemon = await PokemonService.findPokemonBySlug(slugParam);
+            if (!pokemon) {
+                return Response.json({error : "No pokemon found" }, { status: 404 });
+            }
 
-            return new Response
-            
+            return Response.json(pokemon, { status: 200 });
         } catch (error) {
+            return Response.json({ error: "An error occurred while fetching the pokemon data" }, { status: 500 });
+        }
     }
+
+    static async getAllPokemon() {
+        try {
+            const pokemonList = await PokemonService.findAllPokemon();
+            return Response.json(pokemonList, { status: 200 });
+        } catch (error) {
+            return Response.json({ error: "An error occurred while fetching the pokemon list" }, { status: 500 });
+        }
+    }
+
+}

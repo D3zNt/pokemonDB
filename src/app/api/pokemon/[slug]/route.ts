@@ -1,5 +1,12 @@
 import { PokemonController } from '@/src/modules/pokemon/pokemon.controller';
 
-export async function GET(request: Request) {
-    return await PokemonController.getPokemonBySlug(request);
+interface RouteContext {
+  params: Promise<{ slug: string }> | { slug: string }; 
+}
+
+export async function GET(request: Request, context: RouteContext) {
+    const params = await context.params; 
+    const slugParam = params.slug;
+
+    return await PokemonController.GetPokemon({ slugParam });
 }
